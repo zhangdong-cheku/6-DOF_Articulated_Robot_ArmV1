@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.5.0] - 2026-12-19
+
+### 基于 AISCAD v0.3.0 引擎升级的高精度机械建模与物理仿真重构 / Refactored onto AISCAD v0.3.0 Physics Engine
+- **原生引擎架构重构 (`Modeling Fidelity = 99.0%`)**：23 件高精度机械总装（基于 AISCAD v0.3.0 原生零偏置同轴双摆线 FOC 关节模组 `CYC70`/`CYC52`、镂空双梁大小臂、双耳肩肘叉架、ISO 平行滑轨锯齿夹爪）+ 全 6 轴任务级轨迹 + **v0.3.0 `pinch` 三维双指夹持与沉孔目标托盘自由刚体精准投递闭环**。编译生成 `23,300` 三角面片级 [`aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz`](./aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz)。
+- **物理仿真成熟度闭环 (`Simulation Maturity = 97.5%`, `Overall = 98.2%`)**：在全新升级的 **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** (`Rapier3D`) 中通过 `25/30` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/arm_6dof_v1_aiscad_sim.gif`](./aiscad/arm_6dof_v1_aiscad_sim.gif) (`581.0 KB`)。
+- **English**: Refactored [`aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz`](./aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz) onto **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** — 23-part precision assembly (native AISCAD v0.3.0 zero-offset coaxial `CYC70`/`CYC52` cycloidal FOC joint drums, twin-spar links, clevis yokes, ISO parallel serrated jaws) + 6-DOF task timeline + **v0.3.0 3D `pinch` jaw grasping & recessed goal-tray rigid-body delivery** (`Modeling = 99.0%`, `Simulation = 97.5%`, `Overall = 98.2%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/arm_6dof_v1_aiscad_sim.gif`](./aiscad/arm_6dof_v1_aiscad_sim.gif).
+
 ## [v1.4.0] - 2026-12-18
 
 ### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation

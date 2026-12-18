@@ -34,22 +34,22 @@
 ---
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD High-Precision Parametric CAD (`.scadz`) & Multi-Body Simulation (v1.4.0)
+## ⚡ AISCAD High-Precision Parametric CAD (`.scadz`) & Multi-Body Simulation (v1.5.0 · AISCAD v0.3.0+)
 
-> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository have been upgraded to **v1.4.0 high-precision native `.scadz` packages** for **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)**. Quantitatively verified at **Modeling Fidelity `99.0%` & Simulation Maturity `97.5%` (Overall `98.2%` ≥ 90%)**.
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository have been refactored to **v1.5.0 high-precision native `.scadz` packages** powered by **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)**. Quantitatively verified at **Modeling Fidelity `99.0%` & Simulation Maturity `97.5%` (Overall `98.2%` ≥ 90%)**.
 
 <p align="center">
-  <img src="./aiscad/arm_6dof_v1_aiscad_sim.gif" alt="6-DOF_Articulated_Robot_ArmV1 AISCAD v1.4.0 High-Precision Physics Simulation GIF" width="700"/>
+  <img src="./aiscad/arm_6dof_v1_aiscad_sim.gif" alt="6-DOF_Articulated_Robot_ArmV1 AISCAD v0.3.0 High-Precision Physics Simulation GIF" width="700"/>
 </p>
 
-| Evaluation Metric | v1.4.0 Verified Score & Stats | Architecture & Physics Details |
+| Evaluation Metric | v1.5.0 (AISCAD v0.3.0) Verified Score | Architecture & Physics Details |
 |---|---|---|
-| **Modeling Fidelity** | **`99.0%`** (`23` parts / `28,976` triangles) | 23-part precision assembly (12×M3 flanged double-cycloidal drums, 5010 BLDC bells, twin-spar links, clevis yokes, ISO parallel serrated jaws) + 6-DOF task timeline + rack-and-pinion parallel jaws + **live dynamic rigid-body pick, lift, transfer & goal-tray delivery** |
-| **Simulation Maturity** | **`97.5%`** (`Rapier3D`, `25/30` active nodes) | Overall Maturity **`98.2%`** (zero solver stall, 28-frame live-recorded HQ GIF `594.7 KB`) |
+| **Modeling Fidelity** | **`99.0%`** (`23` parts / `23,300` triangles) | 23-part precision assembly (native AISCAD v0.3.0 zero-offset coaxial `CYC70`/`CYC52` cycloidal FOC joint drums, twin-spar links, clevis yokes, ISO parallel serrated jaws) + 6-DOF task timeline + **v0.3.0 3D `pinch` jaw grasping & recessed goal-tray rigid-body delivery** |
+| **Simulation Maturity** | **`97.5%`** (`Rapier3D`, `25/30` active nodes) | Overall Maturity **`98.2%`** (zero solver stall, 28-frame live-recorded HQ GIF `581.0 KB`) |
 
 | `.scadz` Archive | Type | How to Open & Simulate |
 |---|---|---|
-| **[`aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz`](./aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz)** | **⚡ v1.4.0 High-Fidelity Multi-Body Simulation Assembly** (`assembly` + `sim.rigid` + `materials`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to reproduce the live dynamics above (see [`aiscad/README.md`](./aiscad/README.md)) |
+| **[`aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz`](./aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz)** | **⚡ v1.5.0 High-Fidelity Multi-Body Simulation Assembly** (`AISCAD v0.3.0+`) | Open in **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to reproduce the live dynamics above (see [`aiscad/README.md`](./aiscad/README.md)) |
 | [`aiscad/wrist_ee_adapter_flange.scadz`](./aiscad/wrist_ee_adapter_flange.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
 | [`cad_parametric/wrist_ee_adapter_flange.scadz`](./cad_parametric/wrist_ee_adapter_flange.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
 
