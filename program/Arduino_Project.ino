@@ -55,6 +55,11 @@ void setup() {
   // FOC系统参数配置
   setPowerSupplyVoltage(15.0);
 
+  // 初始化三环PID参数（放在 setup() 中执行一次，避免在高频 loop() 中重复配置造成抖动）
+  configureAnglePID(1.0f, 0.0f, 0.0f, 10000.0f, angle_PID_limit);
+  configureVelocityPID(0.02f, 1.0f, 0.0f, 10000.0f, vel_PID_limit);
+  configureCurrentPID(5.0f, 200.0f, 0.0f, 10000.0f);
+
   calibrateSensor(Motor_PP, Sensor_DIR);
 
   // BLE通信初始化
@@ -88,9 +93,6 @@ void loop() {
   // 模式分支：运行模式执行完整控制；待机仅刷新传感器
   if (control_mode == MODE_RUN) {
     runFOC();
-    configureAnglePID(1, 0, 0, 10000, angle_PID_limit);
-    configureVelocityPID(0.02, 1, 0, 10000, vel_PID_limit);
-    configureCurrentPID(5, 200, 0, 10000);
     setMotorVelocityWithAngle(getSerialMotorTarget());
   } else {
     S0.Sensor_update();
