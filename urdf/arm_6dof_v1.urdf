@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 6-DOF Articulated Robot Arm V1 — Calibrated URDF (SolidWorks CAD transforms + 6th EE Gripper Axis) -->
+<robot name="arm_6dof_v1">
+  <material name="slate"><color rgba="0.22 0.27 0.33 1.0"/></material>
+  <material name="blue"><color rgba="0.11 0.49 0.84 1.0"/></material>
+  <material name="orange"><color rgba="0.96 0.45 0.09 1.0"/></material>
+  <material name="teal"><color rgba="0.07 0.72 0.53 1.0"/></material>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0136 0.0213 0.0" rpy="0 0 0"/>
+      <mass value="0.420"/>
+      <inertia ixx="0.00041" ixy="0" ixz="0" iyy="0.00045" iyz="0" izz="0.00052"/>
+    </inertial>
+    <visual><origin xyz="0 0 0.020"/><geometry><cylinder radius="0.055" length="0.040"/></geometry><material name="slate"/></visual>
+    <collision><origin xyz="0 0 0.020"/><geometry><cylinder radius="0.055" length="0.040"/></geometry></collision>
+  </link>
+
+  <link name="link1_shoulder">
+    <inertial><origin xyz="0 0 0.0432"/><mass value="0.356"/><inertia ixx="0.00025" ixy="0" ixz="0" iyy="0.00031" iyz="0" izz="0.00032"/></inertial>
+    <visual><origin xyz="0 0 0.039"/><geometry><cylinder radius="0.042" length="0.078"/></geometry><material name="blue"/></visual>
+    <collision><origin xyz="0 0 0.039"/><geometry><cylinder radius="0.042" length="0.078"/></geometry></collision>
+  </link>
+
+  <joint name="joint1" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="base_link"/><child link="link1_shoulder"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8798" upper="2.8798" effort="28.0" velocity="1.5"/>
+  </joint>
+
+  <link name="link2_upper_arm">
+    <inertial><origin xyz="0 0 0.0807"/><mass value="0.380"/><inertia ixx="0.00121" ixy="0" ixz="0" iyy="0.00099" iyz="0" izz="0.00061"/></inertial>
+    <visual><origin xyz="0 0 0.079"/><geometry><box size="0.064 0.058 0.158"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0 0 0.079"/><geometry><box size="0.064 0.058 0.158"/></geometry></collision>
+  </link>
+
+  <joint name="joint2" type="revolute">
+    <origin xyz="0 -0.0005 0.078" rpy="0 0 0"/>
+    <parent link="link1_shoulder"/><child link="link2_upper_arm"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="28.0" velocity="1.5"/>
+  </joint>
+
+  <link name="link3_elbow">
+    <inertial><origin xyz="0 0 0.0305"/><mass value="0.249"/><inertia ixx="0.00018" ixy="0" ixz="0" iyy="0.00021" iyz="0" izz="0.00017"/></inertial>
+    <visual><origin xyz="0 0 0.0305"/><geometry><cylinder radius="0.036" length="0.061"/></geometry><material name="blue"/></visual>
+    <collision><origin xyz="0 0 0.0305"/><geometry><cylinder radius="0.036" length="0.061"/></geometry></collision>
+  </link>
+
+  <joint name="joint3" type="revolute">
+    <origin xyz="0 0 0.158" rpy="0 0 0"/>
+    <parent link="link2_upper_arm"/><child link="link3_elbow"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.3562" upper="2.3562" effort="18.0" velocity="2.0"/>
+  </joint>
+
+  <link name="link4_forearm">
+    <inertial><origin xyz="0 0 0.0721"/><mass value="0.212"/><inertia ixx="0.00032" ixy="0" ixz="0" iyy="0.00032" iyz="0" izz="0.00020"/></inertial>
+    <visual><origin xyz="0 0 0.0725"/><geometry><cylinder radius="0.030" length="0.145"/></geometry><material name="teal"/></visual>
+    <collision><origin xyz="0 0 0.0725"/><geometry><cylinder radius="0.030" length="0.145"/></geometry></collision>
+  </link>
+
+  <joint name="joint4" type="revolute">
+    <origin xyz="0 0 0.061" rpy="0 0 0"/>
+    <parent link="link3_elbow"/><child link="link4_forearm"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.7925" upper="2.7925" effort="12.0" velocity="2.5"/>
+  </joint>
+
+  <link name="link5_wrist">
+    <inertial><origin xyz="0 0 0.034"/><mass value="0.145"/><inertia ixx="0.00009" ixy="0" ixz="0" iyy="0.00009" iyz="0" izz="0.00006"/></inertial>
+    <visual><origin xyz="0 0 0.034"/><geometry><cylinder radius="0.026" length="0.068"/></geometry><material name="orange"/></visual>
+    <collision><origin xyz="0 0 0.034"/><geometry><cylinder radius="0.026" length="0.068"/></geometry></collision>
+  </link>
+
+  <joint name="joint5" type="revolute">
+    <origin xyz="0 0 0.145" rpy="0 0 0"/>
+    <parent link="link4_forearm"/><child link="link5_wrist"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.9199" upper="1.9199" effort="8.0" velocity="3.0"/>
+  </joint>
+
+  <link name="link6_ee_flange">
+    <inertial><origin xyz="0 0 0.010"/><mass value="0.060"/><inertia ixx="0.00002" ixy="0" ixz="0" iyy="0.00002" iyz="0" izz="0.00002"/></inertial>
+    <visual><origin xyz="0 0 0.005"/><geometry><cylinder radius="0.025" length="0.010"/></geometry><material name="slate"/></visual>
+    <collision><origin xyz="0 0 0.005"/><geometry><cylinder radius="0.025" length="0.010"/></geometry></collision>
+  </link>
+
+  <joint name="joint6" type="revolute">
+    <origin xyz="0 0 0.068" rpy="0 0 0"/>
+    <parent link="link5_wrist"/><child link="link6_ee_flange"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="4.0" velocity="3.5"/>
+  </joint>
+</robot>

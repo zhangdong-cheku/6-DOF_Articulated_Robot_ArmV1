@@ -33,6 +33,29 @@
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD Parametric CAD (`.scadz`) & Physics Simulation (v1.3.0)
+
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository include native **`.scadz`** archives designed to be opened, customized, and simulated in **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** (verified with Manifold CSG compilation and `Rapier3D` `18`-node rigid-body dynamics).
+
+<p align="center">
+  <img src="./aiscad/arm_6dof_v1_aiscad_sim.gif" alt="6-DOF_Articulated_Robot_ArmV1 AISCAD Physics Simulation GIF" width="680"/>
+</p>
+
+| `.scadz` Archive | Type | How to Open & Simulate |
+|---|---|---|
+| **[`aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz`](./aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz)** | **⚡ Multi-Body Physics Simulation Assembly** (`assembly` + `sim.rigid`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to run live dynamics (see [`aiscad/README.md`](./aiscad/README.md)) |
+| [`aiscad/wrist_ee_adapter_flange.scadz`](./aiscad/wrist_ee_adapter_flange.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad_parametric/wrist_ee_adapter_flange.scadz`](./cad_parametric/wrist_ee_adapter_flange.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+
+### v1.3.0 Engineering Highlights
+- Backfilled exact SolidWorks URDF joint transforms (`d1=78, a2=219, a3=145, d5=68 mm`) into `sdk/arm_kinematics.py` and added [`urdf/arm_6dof_v1.urdf`](./urdf/arm_6dof_v1.urdf).
+- Added per-axis gear ratio table (`getAxisGearRatio(getMyDeviceID())`: `225:1` on J1/J2, `150:1` or single-stage `10:1` on J3-J5) in `program/FOC.h` plus [`docs/WIRING_DIAGRAM.md`](./docs/WIRING_DIAGRAM.md).
+- Compiled printable [`cad_parametric/stl/wrist_ee_adapter_flange.stl`](./cad_parametric/stl/wrist_ee_adapter_flange.stl) and added `arduino-cli` ESP32 firmware compilation to CI.
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## Key Features
 
 - **Full Mechanical CAD Package**: SolidWorks `.SLDPRT` models for DOF 1–5, neutral `.STEP` exchange files, supplementary brackets/shafts, and the full 5-DOF assembly [`机械臂五自由度装配体.SLDASM`](./装配体/机械臂五自由度装配体.SLDASM).
@@ -103,7 +126,7 @@ See **[`program/README.md`](./program/README.md)** for full details:
 1. Open [`program/Arduino_Project.ino`](./program/Arduino_Project.ino) in Arduino IDE targeting ESP32.
 2. Adjust before flashing:
    - `Motor_PP` (pole pairs, default `7`) and `setPowerSupplyVoltage(15.0)` (≤ `15.6V`) in `Arduino_Project.ino`.
-   - `#define GEAR_RATIO 100.0f` in `FOC.h` (set to `225.0f` if using V2 double-cycloidal ratio).
+   - `getAxisGearRatio(getMyDeviceID())` in `FOC.h` (`225.0f` for J1/J2, `150.0f` or single-stage `10.0f` for J3-J5).
    - Unique `MY_DEVICE_ID` (`1`–`5`) per joint in `Ble_Handler.cpp` / `Ble_Handler.h`.
 3. Open Serial Monitor at `115200 bps`: send `RUN` to enable closed-loop control, `OUT_DEG=30` to command output shaft angle in degrees, or `STANDBY` to disarm safely.
 

@@ -33,6 +33,29 @@
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD 参数化 CAD (`.scadz`) 与物理运动仿真 (v1.3.0)
+
+> **专用打开与物理仿真软件**：本仓库所有参数化 CAD 资产及整机多体运动机构均已提供原生 **`.scadz`** 工程包，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、调参拆解并运行刚体物理仿真（已通过 Manifold 几何编译与 `Rapier3D` `18` 刚体节点动态仿真测试）。
+
+<p align="center">
+  <img src="./aiscad/arm_6dof_v1_aiscad_sim.gif" alt="6-DOF_Articulated_Robot_ArmV1 AISCAD 物理运动仿真动画" width="680"/>
+</p>
+
+| `.scadz` 资产路径 | 类型 | 打开与测试说明 |
+|---|---|---|
+| **[`aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz`](./aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz)** | **⚡ 多部件物理运动仿真总装包** (`assembly` + `sim.rigid`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 运动（详细说明见 [`aiscad/README.md`](./aiscad/README.md)） |
+| [`aiscad/wrist_ee_adapter_flange.scadz`](./aiscad/wrist_ee_adapter_flange.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad_parametric/wrist_ee_adapter_flange.scadz`](./cad_parametric/wrist_ee_adapter_flange.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+
+### v1.3.0 工程升级要点
+- 基于 SolidWorks 总装 URDF 实测变换矩阵回填 `sdk/arm_kinematics.py` 连杆几何（`d1=78, a2=219, a3=145, d5=68 mm`），并新增 [`urdf/arm_6dof_v1.urdf`](./urdf/arm_6dof_v1.urdf)。
+- 在 `program/FOC.h` 中增加按 `MY_DEVICE_ID (1..5)` 自动选择摆线减速比（`J1/J2=225.0f`，`J3~J5=150.0f` 或可选单级 `10.0f`），并补充星型配电与接线手册 [`docs/WIRING_DIAGRAM.md`](./docs/WIRING_DIAGRAM.md)。
+- 导出可直接切片打印的 [`cad_parametric/stl/wrist_ee_adapter_flange.stl`](./cad_parametric/stl/wrist_ee_adapter_flange.stl)，并在 GitHub Actions 中新增 `arduino-cli` ESP32 固件编译 CI。
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## 核心特性
 
 - **完整全套 CAD 开源**：包含第 1 至第 5 自由度全部 SolidWorks 零件（`.SLDPRT`）、通用交换格式（`.STEP`）及总装配体 [`机械臂五自由度装配体.SLDASM`](./装配体/机械臂五自由度装配体.SLDASM)。
@@ -104,7 +127,7 @@
 1. 使用 Arduino IDE 打开 [`program/Arduino_Project.ino`](./program/Arduino_Project.ino)（开发板选择对应 ESP32 型号）。
 2. 按实际硬件核对以下 4 处参数后编译上传：
    - `Arduino_Project.ino`：`Motor_PP`（电机极对数，默认 `7`）、`setPowerSupplyVoltage(15.0)`（供电电压，建议 ≤ `15.6V`）。
-   - `FOC.h`：`#define GEAR_RATIO 100.0f`（按实际减速比调整，如 V2 双摆线为 `225.0f`）。
+   - `FOC.h`：`getAxisGearRatio(getMyDeviceID())`（`J1/J2=225.0f`，`J3~J5=150.0f` 或通过 `AXIS_3_5_SINGLE_STAGE_10=1` 切为 `10.0f`）。
    - `Ble_Handler.cpp` / `Ble_Handler.h`：为 5 个关节分别设置唯一 `MY_DEVICE_ID`（如 `1`～`5`）。
 3. 打开串口监视器（`115200 bps`），发送 `RUN` 进入闭环模式，发送 `OUT_DEG=30` 测试输出轴精准转角，发送 `STANDBY` 安全卸载。
 

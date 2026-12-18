@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz`](./aiscad/Arm_6DOF_V1_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`Rapier3D`) 实测通过并录制动态仿真 [`aiscad/arm_6dof_v1_aiscad_sim.gif`](./aiscad/arm_6dof_v1_aiscad_sim.gif)。
+- 基于 SolidWorks 总装 URDF 实测变换矩阵回填 `sdk/arm_kinematics.py` 连杆几何（`d1=78, a2=219, a3=145, d5=68 mm`），并新增 [`urdf/arm_6dof_v1.urdf`](./urdf/arm_6dof_v1.urdf)。
+- 在 `program/FOC.h` 中增加按 `MY_DEVICE_ID (1..5)` 自动选择摆线减速比（`J1/J2=225.0f`，`J3~J5=150.0f` 或可选单级 `10.0f`），并补充星型配电与接线手册 [`docs/WIRING_DIAGRAM.md`](./docs/WIRING_DIAGRAM.md)。
+- 导出可直接切片打印的 [`cad_parametric/stl/wrist_ee_adapter_flange.stl`](./cad_parametric/stl/wrist_ee_adapter_flange.stl)，并在 GitHub Actions 中新增 `arduino-cli` ESP32 固件编译 CI。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade

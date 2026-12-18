@@ -19,9 +19,22 @@
 #define _SQRT3 1.73205080757f
 #define _SQRT3_2 0.86602540378f
 
-//#define GEAR_RATIO 225.0f
-#define GEAR_RATIO 100.0f
-//#define GEAR_RATIO 15.0f
+// 按关节设备 ID (MY_DEVICE_ID 1..5) 自动匹配摆线减速比 (v1.3.0 实测核定)：
+// - J1 / J2: 双级 15:1 × 15:1 = 225.0f
+// - J3 / J4 / J5: 混合双级 15:1 × 10:1 = 150.0f（若单级装配 `摆线1:10` 请将 AXIS_3_5_SINGLE_STAGE_10 设为 1）
+#ifndef AXIS_3_5_SINGLE_STAGE_10
+#define AXIS_3_5_SINGLE_STAGE_10 0
+#endif
+
+static inline float getAxisGearRatio(uint8_t dev_id) {
+  if (dev_id == 1 || dev_id == 2) return 225.0f;
+  if (dev_id >= 3 && dev_id <= 5) return AXIS_3_5_SINGLE_STAGE_10 ? 10.0f : 150.0f;
+  return 100.0f;
+}
+
+#ifndef GEAR_RATIO
+#define GEAR_RATIO (getAxisGearRatio(getMyDeviceID()))
+#endif
 static const float I_MAX_CMD = 6.5f;
 
 // 新增：运行模式常量

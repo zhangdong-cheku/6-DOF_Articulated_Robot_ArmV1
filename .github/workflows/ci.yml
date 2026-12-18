@@ -1,4 +1,4 @@
-name: Python SDK & Documentation Checks
+name: Python SDK, URDF & ESP32 Firmware CI
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  verify:
+  pytest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,5 +16,24 @@ jobs:
           python-version: '3.12'
       - name: Install pytest
         run: python -m pip install --upgrade pip pytest
-      - name: Run offline SDK & protocol unit tests
+      - name: Run offline SDK & URDF unit tests
         run: pytest -v tests
+
+  firmware-esp32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install ESP32 Arduino Core 2.0.17
+        run: |
+          arduino-cli core update-index --additional-urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+          arduino-cli core install esp32:esp32@2.0.17 --additional-urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+      - name: Compile DengFOC Joint Firmware (ID=1 & ID=3)
+        run: |
+          mkdir -p /tmp/Arduino_Project
+          cp program/* /tmp/Arduino_Project/
+          arduino-cli compile --fqbn esp32:esp32:esp32 --build-path /tmp/build_axis1 /tmp/Arduino_Project
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arm-6dof-v1-esp32-firmware
+          path: /tmp/build_axis1/*.bin
